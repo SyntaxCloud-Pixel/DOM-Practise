@@ -1,0 +1,237 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.5s ease;
+    overflow: hidden;
+}
+
+body.day {
+    background: linear-gradient(to bottom, #87CEEB, #E0F7FA);
+}
+
+body.night {
+    background: linear-gradient(to bottom, #0d1b2a, #1b263b);
+    color: white;
+}
+
+.controls {
+    margin-bottom: 20px;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button {
+    padding: 10px 20px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+body.day button {
+    background-color: #fff;
+    color: #333;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+body.night button {
+    background-color: #415a77;
+    color: #fff;
+}
+
+.scene {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sun,
+.moon {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    transition: all 0.8s ease-in-out;
+}
+
+.sun {
+    background: radial-gradient(circle, #ffd700, #ff8c00);
+    box-shadow: 0 0 40px #ffd700;
+    top: 50px;
+}
+
+.moon {
+    background: #f4f4f4;
+    box-shadow: 0 0 20px #f4f4f4;
+    top: 350px;
+}
+
+body.day .sun {
+    top: 50px;
+    opacity: 1;
+}
+
+body.day .moon {
+    top: 150%;
+    opacity: 0;
+}
+
+body.night .sun {
+    top: 150%;
+    opacity: 0;
+}
+
+body.night .moon {
+    top: 50px;
+    opacity: 1;
+}
+
+.rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: none;
+    z-index: 5;
+}
+
+body.rainy .rain-container {
+    display: block;
+}
+
+body.rainy {
+    filter: brightness(0.8);
+}
+
+body.rainy .sun {
+    opacity: 0.3;
+}
+
+.rain {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.6);
+    top: -20px;
+    animation: fall linear infinite;
+}
+
+.rain:nth-child(1) {
+    left: 10%;
+    animation-duration: 0.8s;
+    animation-delay: 0s;
+}
+
+.rain:nth-child(2) {
+    left: 20%;
+    animation-duration: 1s;
+    animation-delay: 0.2s;
+}
+
+.rain:nth-child(3) {
+    left: 30%;
+    animation-duration: 0.7s;
+    animation-delay: 0.5s;
+}
+
+.rain:nth-child(4) {
+    left: 40%;
+    animation-duration: 1.2s;
+    animation-delay: 0.1s;
+}
+
+.rain:nth-child(5) {
+    left: 50%;
+    animation-duration: 0.9s;
+    animation-delay: 0.3s;
+}
+
+.rain:nth-child(6) {
+    left: 60%;
+    animation-duration: 1.1s;
+    animation-delay: 0s;
+}
+
+.rain:nth-child(7) {
+    left: 70%;
+    animation-duration: 0.8s;
+    animation-delay: 0.6s;
+}
+
+.rain:nth-child(8) {
+    left: 80%;
+    animation-duration: 1.3s;
+    animation-delay: 0.4s;
+}
+
+.rain:nth-child(9) {
+    left: 90%;
+    animation-duration: 1s;
+    animation-delay: 0.2s;
+}
+
+.rain:nth-child(10) {
+    left: 95%;
+    animation-duration: 0.9s;
+    animation-delay: 0.7s;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh);
+    }
+}
+
+.cloud {
+    position: absolute;
+    top: 100px;
+    left: 200px;
+    width: 120px;
+    height: 60px;
+    background: #fff;
+    border-radius: 50px;
+    opacity: 0.8;
+    display: none;
+}
+
+body.rainy .cloud {
+    display: block;
+    background: #ccc;
+    animation: drift 20s linear infinite;
+}
+
+@keyframes drift {
+    from {
+        left: -150px;
+    }
+
+    to {
+        left: 100%;
+    }
+}
